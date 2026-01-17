@@ -2,40 +2,22 @@ import { ArrowUpRight, Github } from "lucide-react";
 import { AnimatedBorderButton } from "@/components/AnimatedBorderButton";
 const projects = [
   {
-    title: "Fintech Dashboard",
+    title: "Hotel Management System",
     description:
-      "A comprehensive financial analytics platform with real-time data visualization, portfolio management, and AI-powered insights.",
-    image: "/projects/project1.png",
-    tags: ["React", "Typescript", "NodeJS"],
-    link: "#",
-    github: "#",
+      "A web-based application that allows users to search for hotels, view available rooms, and make online reservations enabling customers to book rooms based on their preferred dates, room type, and budget.",
+    image: "/projects/homepage.png",
+    tags: ["Python", "HTML", "JavaScript"],
+    // link: "#",
+    github: "https://github.com/DA-WN2/Hotel_booking-django-project",
   },
   {
-    title: "E-Commerce Platform",
+    title: "Confuse Me ",
     description:
       "A full-featured e-commerce solution with inventory management, payment processing, and analytics dashboard.",
-    image: "/projects/project2.png",
-    tags: ["Next.js", "Stripe", "PostgreSQL", "Tailwind"],
-    link: "#",
-    github: "#",
-  },
-  {
-    title: "AI Writing Assistant",
-    description:
-      "An intelligent writing tool powered by GPT-4, helping users create better content faster.",
-    image: "/projects/project3.png",
-    tags: ["React", "OpenAI", "Python", "FastAPI"],
-    link: "#",
-    github: "#",
-  },
-  {
-    title: "Project Management Tool",
-    description:
-      "A collaborative workspace for teams with real-time updates, task tracking, and integrations.",
-    image: "/projects/project4.png",
-    tags: ["Next.js", "Socket.io", "MongoDB", "Redis"],
-    link: "#",
-    github: "#",
+    image: "/projects/confuse.png",
+    tags: ["HTML", "CSS", "JavaScript"],
+    link: "https://shreyaclarisjustin.github.io/ConfuseMe_project/",
+    github: "https://github.com/ShreyaClarisJustin/ConfuseMe_project",
   },
 ];
 
@@ -48,20 +30,23 @@ export const Projects = () => {
       <div className="container mx-auto px-6 relative z-10">
         {/* Section Header */}
         <div className="text-center mx-auto max-w-3xl mb-16">
-          <span className="text-secondary-foreground text-sm font-medium tracking-wider uppercase animate-fade-in">
-            Featured Work
+          <span className="font-serif font-bold tracking-wider uppercase 
+  text-secondary-foreground  text-3xl 
+  md:text-4xl 
+  lg:text-5xl font-medium tracking-wider text-secondary-foreground text-sm font-medium tracking-wider uppercase animate-fade-in">
+           PROJECTS
           </span>
           <h2 className="text-4xl md:text-5xl font-bold mt-4 mb-6 animate-fade-in animation-delay-100 text-secondary-foreground">
             Projects that
-            <span className="font-serif italic font-normal text-white">
+            <span className="font-serif italic font-normal text-dark green">
               {" "}
               make an impact.
             </span>
           </h2>
-          <p className="text-muted-foreground animate-fade-in animation-delay-200">
+          {/* <p className="text-muted-foreground animate-fade-in animation-delay-200">
             A selection of my recent work, from complex web applications to
             innovative tools that solve real-world problems.
-          </p>
+          </p> */}
         </div>
 
         {/* Projects Grid */}
@@ -134,10 +119,10 @@ export const Projects = () => {
 
         {/* View All CTA */}
         <div className="text-center mt-12 animate-fade-in animation-delay-500">
-          <AnimatedBorderButton>
+          {/* <AnimatedBorderButton>
             View All Projects
             <ArrowUpRight className="w-5 h-5" />
-          </AnimatedBorderButton>
+          </AnimatedBorderButton> */}
         </div>
       </div>
     </section>

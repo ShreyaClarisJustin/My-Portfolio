@@ -1,3 +1,7 @@
+
+import { Button } from "@/components/Button";
+import { useState } from "react";
+import emailjs from "@emailjs/browser";
 import {
   Mail,
   Phone,
@@ -6,29 +10,27 @@ import {
   CheckCircle,
   AlertCircle,
 } from "lucide-react";
-import { Button } from "@/components/Button";
-import { useState } from "react";
-import emailjs from "@emailjs/browser";
+
 
 const contactInfo = [
   {
     icon: Mail,
     label: "Email",
-    value: "pedro@example.com",
-    href: "mailto:pedro@example.com",
+    value: "shreya.claris@gmail.com",
+    href: "mailto:shreya.claris@gmail.com",
   },
   {
     icon: Phone,
     label: "Phone",
-    value: "+1 (555) 123-4567",
-    href: "tel:+15551234567",
+    value: "9048621505",
+    href: "tel:9048621505",
   },
-  {
-    icon: MapPin,
-    label: "Location",
-    value: "San Francisco, CA",
-    href: "#",
-  },
+  // {
+  //   icon: MapPin,
+  //   label: "Location",
+  //   value: "San Francisco, CA",
+  //   href: "#",
+  // },
 ];
 
 export const Contact = () => {
@@ -43,20 +45,62 @@ export const Contact = () => {
     message: "",
   });
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
+  // const handleSubmit = async (e) => {
+  //   e.preventDefault();
 
+  //   setIsLoading(true);
+  //   setSubmitStatus({ type: null, message: "" });
+  //   try {
+  //     const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
+  //     const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
+  //     const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+
+  //     if (!serviceId || !templateId || !publicKey) {
+  //       throw new Error(
+  //         "EmailJS configuration is missing. Please check your environment variables."
+  //       );
+  //     }
+
+  //     await emailjs.send(
+  //       serviceId,
+  //       templateId,
+  //       {
+  //         name: formData.name,
+  //         email: formData.email,
+  //         message: formData.message,
+  //       },
+  //       publicKey
+  //     );
+
+  //     setSubmitStatus({
+  //       type: "success",
+  //       message: "Message sent successfully! I'll get back to you soon.",
+  //     });
+  //     setFormData({ name: "", email: "", message: "" });
+  //   } catch (err) {
+  //     console.error("EmailJS error:", error);
+  //     setSubmitStatus({
+  //       type: "error",
+  //       message:
+  //         error.text || "Failed to send message. Please try again later.",
+  //     });
+  //   } finally {
+  //     setIsLoading(false);
+  //   }
+  // };
+
+ const handleSubmit = async (e) => {
+    e.preventDefault();
     setIsLoading(true);
     setSubmitStatus({ type: null, message: "" });
+
     try {
       const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
       const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
       const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
 
       if (!serviceId || !templateId || !publicKey) {
-        throw new Error(
-          "EmailJS configuration is missing. Please check your environment variables."
-        );
+        throw new Error("EmailJS configuration missing");
       }
 
       await emailjs.send(
@@ -74,18 +118,23 @@ export const Contact = () => {
         type: "success",
         message: "Message sent successfully! I'll get back to you soon.",
       });
+
       setFormData({ name: "", email: "", message: "" });
     } catch (err) {
-      console.error("EmailJS error:", error);
+      console.error("EmailJS error:", err);
       setSubmitStatus({
         type: "error",
         message:
-          error.text || "Failed to send message. Please try again later.",
+          err?.text || "Failed to send message. Please try again later.",
       });
     } finally {
       setIsLoading(false);
     }
   };
+
+
+
+
   return (
     <section id="contact" className="py-32 relative overflow-hidden">
       <div className="absolute top-0 left-0 w-full h-full">
@@ -96,19 +145,22 @@ export const Contact = () => {
       <div className="container mx-auto px-6 relative z-10">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <span className="text-secondary-foreground text-sm font-medium tracking-wider uppercase animate-fade-in">
+          <span className="font-serif font-bold tracking-wider uppercase 
+  text-secondary-foreground  text-3xl 
+  md:text-4xl 
+  lg:text-5xl text-secondary-foreground text-sm font-medium tracking-wider uppercase animate-fade-in">
             Get In Touch
           </span>
           <h2 className="text-4xl md:text-5xl font-bold mt-4 mb-6 animate-fade-in animation-delay-100 text-secondary-foreground">
             Let's build{" "}
-            <span className="font-serif italic font-normal text-white">
+            <span className="font-serif italic font-normal text-dark green">
               something great.
             </span>
           </h2>
-          <p className="text-muted-foreground animate-fade-in animation-delay-200">
+          {/* <p className="text-muted-foreground animate-fade-in animation-delay-200">
             Have a project in mind? I'd love to hear about it. Send me a message
             and let's discuss how we can work together.
-          </p>
+          </p> */}
         </div>
 
         <div className="grid lg:grid-cols-2 gap-12 max-w-5xl mx-auto">
@@ -236,20 +288,24 @@ export const Contact = () => {
             </div>
 
             {/* Availability Card */}
-            <div className="glass rounded-3xl p-8 border border-primary/30">
-              <div className="flex items-center gap-3 mb-4">
-                <span className="w-3 h-3 bg-green-500 rounded-full animate-pulse" />
-                <span className="font-medium">Currently Available</span>
-              </div>
-              <p className="text-muted-foreground text-sm">
+            {/* <div className="glass rounded-3xl p-8 border border-primary/30"> */}
+              {/* <div className="flex items-center gap-3 mb-4"> */}
+                {/* <span className="w-3 h-3 bg-green-500 rounded-full animate-pulse" /> */}
+                {/* <span className="font-medium">Currently Available</span> */}
+              {/* </div>  */}
+              {/* <p className="text-muted-foreground text-sm">
                 I'm currently open to new opportunities and exciting projects.
                 Whether you need a full-time engineer or a freelance consultant,
                 let's talk!
-              </p>
+              </p> */}
             </div>
           </div>
         </div>
-      </div>
+      {/* </div> */}
+      <form onSubmit={handleSubmit}>
+        {/* inputs + button */}
+      </form>
+
     </section>
   );
 };

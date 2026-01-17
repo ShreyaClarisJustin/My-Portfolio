@@ -3,13 +3,14 @@ import { Github, Linkedin, Twitter, Heart } from "lucide-react";
 const socialLinks = [
   { icon: Github, href: "#", label: "GitHub" },
   { icon: Linkedin, href: "#", label: "LinkedIn" },
-  { icon: Twitter, href: "#", label: "Twitter" },
+  
 ];
 
 const footerLinks = [
   { href: "#about", label: "About" },
+   { label: "Education", href: "#education" },
   { href: "#projects", label: "Projects" },
-  { href: "#experience", label: "Experience" },
+  { label: "Skills", href: "#skills" }, 
   { href: "#contact", label: "Contact" },
 ];
 
@@ -23,10 +24,10 @@ export const Footer = () => {
           {/* Logo & Copyright */}
           <div className="text-center md:text-left">
             <a href="#" className="text-xl font-bold tracking-tight">
-              PM<span className="text-primary">.</span>
+              <span className="text-primary">.</span>
             </a>
             <p className="text-sm text-muted-foreground mt-2">
-              © {currentYear} Pedro Machado. All rights reserved.
+              © {currentYear} Shreya Claris Justin. All rights reserved.
             </p>
           </div>
 
@@ -45,7 +46,7 @@ export const Footer = () => {
 
           {/* Social Links */}
           <div className="flex items-center gap-4">
-            {socialLinks.map((social) => (
+            {/* {socialLinks.map((social) => (
               <a
                 key={social.label}
                 href={social.href}
@@ -54,7 +55,34 @@ export const Footer = () => {
               >
                 <social.icon className="w-5 h-5" />
               </a>
-            ))}
+            ))} */}
+
+
+
+            {[
+  {
+    icon: Github,
+    href: "https://github.com/ShreyaClarisJustin",
+    label: "GitHub",
+  },
+  {
+    icon: Linkedin,
+    href: "https://www.linkedin.com/in/shreyaclarisjustin/",
+    label: "LinkedIn",
+  },
+].map((social, idx) => (
+  <a
+    key={idx}
+    href={social.href}
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label={social.label}
+    className="p-2 rounded-full glass hover:bg-primary/10 hover:text-primary transition-all duration-300"
+  >
+    <social.icon className="w-5 h-5" />
+  </a>
+))}
+
           </div>
         </div>
       </div>

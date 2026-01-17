@@ -4,9 +4,12 @@ import { useEffect, useState } from "react";
 
 const navLinks = [
   { href: "#about", label: "About" },
+  { label: "Education", href: "#education" },
   { href: "#projects", label: "Projects" },
-  { href: "#experience", label: "Experience" },
-  { href: "#testimonials", label: "Testimonials" },
+  // { href: "#experience", label: "Experience" },
+  // { href: "#testimonials", label: "Testimonials" },
+  { label: "Skills", href: "#skills" },   // ✅ ADD THIS
+  { label: "Contact", href: "#contact" },
 ];
 
 export const Navbar = () => {
@@ -34,7 +37,7 @@ export const Navbar = () => {
           href="#"
           className="text-xl font-bold tracking-tight hover:text-primary"
         >
-          PM<span className="text-primary">.</span>
+          <span className="text-primary"></span>
         </a>
 
         {/* Desktop Nav */}
@@ -53,9 +56,9 @@ export const Navbar = () => {
         </div>
 
         {/* CTA Button */}
-        <div className="hidden md:block">
+        {/* <div className="hidden md:block">
           <Button size="sm">Contact Me</Button>
-        </div>
+        </div> */}
 
         {/* Mobile Menu Button */}
         <button

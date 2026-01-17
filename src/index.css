@@ -1,26 +1,60 @@
 @import "tailwindcss";
 
 @theme {
-  --color-background: #0f1418;
+  /* --color-background:  #0e2a2f;
   --color-foreground: #f0f2f5;
 
-  --color-card: #141a1f;
+  --color-card: #1b2f3a; 
 
-  --color-primary: #20b2a6;
+   --color-primary: #20b2a6;
   --color-primary-foreground: #ffffff;
 
   --color-secondary: #1f2830;
   --color-secondary-foreground: #20b2a6;
 
   --color-muted: #252e37;
-  --color-muted-foreground: #7a8491;
+  --color-muted-foreground: #7a8491; 
 
-  --color-border: #242b32;
+   --color-border: #2b4654;
 
   --radius: 0.75rem;
 
   --color-highlight: #f5a623;
-  --color-surface: #1a2329;
+  --color-surface: #1f3440;
+   */
+
+
+
+
+   --color-background: #f4f7fb;
+  --color-surface: #ffffff;
+  --color-card: #ffffff;
+  --color-border: #dbe3ec;
+
+  /* Text */
+  --color-foreground: #1f2937;
+  --color-muted-foreground: #6b7280;
+
+  /* Brand */
+  --color-primary: #20b2a6;
+  --color-primary-foreground: #ffffff;
+
+  --color-secondary: #e8f1f3;
+  --color-secondary-foreground: #20b2a6;
+
+  --color-muted: #eef2f7;
+  --color-highlight: #f5a623;
+
+  --radius: 0.75rem;
+
+
+}
+
+
+.glass {
+  background-color: color-mix(in srgb, var(--color-surface) 85%, transparent);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--color-border);
 }
 
 @layer base {
